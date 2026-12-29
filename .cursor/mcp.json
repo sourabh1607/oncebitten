@@ -1,0 +1,1 @@
+{"mcpServers":{"meko":{"headers":{"Authorization":"Bearer ${env:MEKO_API_KEY}","User-Agent":"oncebitten-cursor/1.0"},"url":"https://mcp.mekodata.ai/mcp"}}}

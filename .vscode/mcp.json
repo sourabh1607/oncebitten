@@ -1,0 +1,1 @@
+{"inputs":[{"description":"Meko API key (Settings > API Keys in the Meko portal)","id":"meko-api-key","password":true,"type":"promptString"}],"servers":{"meko":{"headers":{"Authorization":"Bearer ${input:meko-api-key}","User-Agent":"oncebitten-vscode/1.0"},"type":"http","url":"https://mcp.mekodata.ai/mcp"}}}

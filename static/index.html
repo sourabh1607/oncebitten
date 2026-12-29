@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnceBitten — fraud lessons, paid for once</title>
+<style>
+:root{--bg:#0c0e11;--panel:#14171c;--line:#262b33;--text:#f2f4f7;--muted:#9aa4b2;
+--amber:#f5b83d;--red:#ff5d5d;--green:#3ddc84;--blue:#5db2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+font:15px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;
+padding:18px 28px;border-bottom:1px solid var(--line)}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}h1 span{color:var(--amber)}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+font-size:12px;color:var(--muted);white-space:nowrap}.badge b{color:var(--text)}
+main{padding:22px 28px;max-width:1280px;margin:0 auto}
+#headline{font-size:24px;font-weight:650;letter-spacing:-.02em;margin:4px 0 18px;min-height:34px}
+.controls{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+button{background:var(--amber);color:#141005;border:0;border-radius:8px;
+padding:11px 20px;font-size:15px;font-weight:650;cursor:pointer}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+.steps{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.step{font-size:12px;color:var(--muted);border:1px solid var(--line);
+border-radius:999px;padding:4px 10px}.step.on{color:#141005;background:var(--amber);border-color:var(--amber);font-weight:650}
+.grid{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:16px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 12px}
+.txn{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.txn .top{display:flex;justify-content:space-between;gap:10px}
+.merchant{font-weight:650}.amt{font-family:ui-monospace,Menlo,monospace}
+.meta{color:var(--muted);font-size:13px;margin-top:3px;word-break:break-all}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;text-transform:uppercase}
+.allow{background:#123324;color:var(--green)}.step_up{background:#3a2c07;color:var(--amber)}
+.block{background:#3d1414;color:var(--red)}
+.riskbar{height:8px;background:#22262e;border-radius:99px;margin:12px 0 6px;overflow:hidden}
+.riskbar i{display:block;height:100%;background:var(--amber)}
+ul{margin:8px 0;padding-left:18px}li{margin:5px 0}
+.missing{color:var(--muted);font-size:13px;border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+.tokens{display:flex;gap:18px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.tokens div b{display:block;font-size:20px;font-family:ui-monospace,Menlo,monospace}
+.tokens div span{font-size:12px;color:var(--muted)}
+.trace{font-size:13px}.trace .row{padding:8px 0;border-bottom:1px solid var(--line)}
+.trace .row:last-child{border:0}
+.agent{color:var(--blue);font-weight:650}.tool{font-family:ui-monospace,Menlo,monospace;color:var(--amber);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+tr.shared td{color:var(--green);font-weight:650}
+#bench{margin-top:16px;display:none}
+.empty{color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:12px;padding:18px 28px;border-top:1px solid var(--line);margin-top:24px}
+</style></head><body>
+<header>
+  <div><h1>Once<span>Bitten</span></h1>
+  <div class="sub">The first merchant pays for the fraud lesson. Every other merchant gets it free.</div></div>
+  <div class="badge">context layer · <b id="meko">…</b></div>
+</header>
+<main>
+  <div id="headline">One attacker. Two stores. Only one of them has to lose money.</div>
+  <div class="controls">
+    <button id="next">Run the attack</button>
+    <button id="reset" class="ghost">Reset</button>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="grid">
+    <section class="panel"><h2>Checkout feed · private merchant datapacks</h2>
+      <div id="feed"><p class="empty">No checkouts yet.</p></div></section>
+    <section class="panel"><h2>Policy agent decision</h2><div id="decision">
+      <p class="empty">The decision, its reasons, and what context was missing will appear here. Policy decides; the model only explains.</p></div></section>
+    <section class="panel"><h2>Decision trace · why did the agent do that?</h2>
+      <div id="trace" class="trace"><p class="empty">Every Meko call the agents make, in order.</p></div></section>
+  </div>
+  <section class="panel" id="bench"><h2>Benchmark · same attacks, three kinds of memory</h2>
+    <div id="benchTable"></div>
+    <p class="missing">40 simulated attacker campaigns, ground truth known. Each campaign hits three
+    merchants in turn, rotating email and country but not device or payment token.
+    Reproduce with <span class="tool">python3 benchmark.py</span>.</p></section>
+</main>
+<footer>ContextCon · Theme 03 “Remember the Attacker” · synthetic data only ·
+shared lessons carry hashed identifiers, never customer data</footer>
+<script>
+const LABELS=["Run the attack","Confirm fraud & promote the lesson","Same attacker, new store",
+"Now a real customer","Show the benchmark","Analyst feedback: it was wrong","Done"];
+const STEPS=["Attack A","Promote","Attack B","Real customer","Benchmark","Feedback"];
+let stage=0;
+const $=id=>document.getElementById(id);
+function render(s){
+  stage=s.stage;
+  $("meko").textContent=s.meko;
+  if(s.headline)$("headline").textContent=s.headline;
+  $("next").textContent=LABELS[Math.min(stage,LABELS.length-1)];
+  $("next").disabled=stage>=6;
+  $("steps").innerHTML=STEPS.map((t,i)=>
+    `<span class="step ${i<stage?'on':''}">${i+1}. ${t}</span>`).join("");
+  $("feed").innerHTML=s.feed.length?s.feed.map(t=>`
+    <div class="txn"><div class="top"><span class="merchant">${t.merchant}</span>
+    <span class="pill ${t.action}">${t.action.replace("_"," ")}</span></div>
+    <div class="meta"><span class="amt">₹${t.amount.toLocaleString("en-IN")}</span> ·
+    ${t.email} · IP ${t.country} · ${t.attempts} attempts/hr · risk ${t.risk}</div></div>`).join("")
+    :'<p class="empty">No checkouts yet.</p>';
+  const d=s.decision;
+  $("decision").innerHTML=d?`
+    <span class="pill ${d.action}">${d.action.replace("_"," ")}</span>
+    <div class="riskbar"><i style="width:${Math.round(d.risk*100)}%"></i></div>
+    <div class="meta">risk ${d.risk}${d.memory_hit?` · collective-memory hit from
+      <b>${d.memory_hit.source_merchant}</b>, similarity ${d.memory_hit.similarity}`:""}</div>
+    <ul>${d.reasons.map(r=>`<li>${r}</li>`).join("")||"<li>No risk signals.</li>"}</ul>
+    ${d.missing_context.length?`<div class="missing"><b>Missing context:</b>
+      ${d.missing_context.join("; ")}.</div>`:""}
+    <div class="tokens">
+      <div><b>${d.tokens_sent}</b><span>tokens sent (retrieved slice)</span></div>
+      <div><b>${d.tokens_baseline.toLocaleString()}</b><span>tokens if history were stuffed in</span></div>
+    </div>`:$("decision").innerHTML;
+  $("trace").innerHTML=s.trace.length?s.trace.map(t=>`
+    <div class="row"><span class="agent">${t.agent}</span>
+    <span class="tool">${t.tool}</span><br>${t.detail}</div>`).join("")
+    :'<p class="empty">Every Meko call the agents make, in order.</p>';
+  if(s.benchmark){
+    $("bench").style.display="block";
+    const rows=Object.entries(s.benchmark).map(([mode,r])=>`
+      <tr class="${mode}"><td>${mode==="shared"?"Shared collective memory":
+        mode==="private"?"Private memory only":"No memory (today)"}</td>
+      <td>${r.fraud_caught}/${r.fraud_total}</td><td>${Math.round(r.catch_rate*100)}%</td>
+      <td>${r.false_blocks}/${r.legit_total}</td>
+      <td>${r.tokens_sent.toLocaleString()}</td><td>−${r.token_reduction_pct}%</td></tr>`).join("");
+    $("benchTable").innerHTML=`<table><tr><th>Memory mode</th><th>Fraud caught</th>
+      <th>Catch rate</th><th>Real customers blocked</th><th>Tokens sent</th>
+      <th>vs stuffing</th></tr>${rows}</table>`;
+  }else $("bench").style.display="none";
+}
+async function post(path){const r=await fetch(path,{method:"POST",
+  headers:{"Content-Type":"application/json"},body:"{}"});render(await r.json());}
+$("next").onclick=()=>post("/api/next");
+$("reset").onclick=async()=>{$("headline").textContent=
+  "One attacker. Two stores. Only one of them has to lose money.";await post("/api/reset");};
+fetch("/api/state").then(r=>r.json()).then(render);
+</script></body></html>

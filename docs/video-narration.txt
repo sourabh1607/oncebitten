@@ -1,0 +1,13 @@
+This attacker is about to cost two stores money. By the end of this video, only one of them pays, and I will show you the exact moment the second store's agent remembers a man it has never met.
+
+Merchant A, a sneaker store. Fourteen micro-amount attempts in one hour. That is card testing. The triage agent searches collective memory. Nothing. Nobody knows this attacker yet. Local signals step him up, but one order slips through. Four thousand nine hundred ninety-nine rupees, gone. This merchant just paid for a lesson.
+
+An analyst confirms the fraud. The investigator agent writes the lesson into the store's private datapack first. Then a human previews exactly what will be shared: hashed device, hashed payment token, behaviour sequence. No name, no email, no card, no address. And approves promotion to collective memory. The investigation report is stored as an artifact for whichever agent needs it next.
+
+Same attacker. New store, new email, new country, normal amount, two attempts. Locally, he looks clean. But this agent makes one context search across the collective datapack, and finds the lesson another merchant paid for. It pulls the investigator's report whole, and blocks him on his first attempt. Same device hash. Same payment token. Same behaviour. And it says what context is missing, instead of guessing.
+
+Shared memory is not a blocklist. A real customer sails through with zero friction, because policy decides, and the model only explains. And when shared memory misfires on a shared family tablet, analyst feedback demotes the lesson, writes a correction every merchant inherits, and the same checkout passes. Every decision is stored as a trace, so anyone can answer, why did the agent do that, in two minutes.
+
+We measured it instead of asserting it. Forty attacker campaigns, ground truth known, identity rotation included. No memory catches twenty-nine percent. Private memory, thirty-eight percent, because it only helps if he returns to the same store. Shared collective memory: eighty-six percent, zero real customers blocked, and about ninety-nine percent fewer tokens than stuffing the merchant's history into the prompt. Reproduce it with one command.
+
+Three datapacks: two private, one collective. Conversations, memory, promotion, knowledge, artifacts, decision traces, token tracking, self-learning. All of Meko, verified live, not just a vector store with a new name. Small merchants cannot afford enterprise fraud teams. They can afford to share a lesson. OnceBitten: fraud lessons, paid for once.
