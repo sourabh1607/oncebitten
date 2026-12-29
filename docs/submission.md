@@ -110,8 +110,8 @@ recorded per docs/demo-script.md>
 | Description | Required | Above, paste-ready |
 | Theme | Required, dropdown | Theme 03, “Remember the Attacker” (Agentic fraud detection) |
 | Video URL | Required, max 5 min | `<video-url-placeholder>` — record per `docs/demo-script.md` (target 4:30), upload, paste link here |
-| Presentation | Required, PDF/PPT/PPTX/ODP, max 10 MB | `docs/deck/oncebitten-deck.pdf` (to be built; keep under 10 MB) |
-| Repository URL | Required | `<repository-url-placeholder>` — public GitHub repo, clean-clone tested |
+| Presentation | Required, PDF/PPT/PPTX/ODP, max 10 MB | `docs/deck/oncebitten-deck.pdf` (8 slides, 1.3 MB) |
+| Repository URL | Required | `https://github.com/sourabh1607/oncebitten` — public GitHub repo, clean-clone tested |
 | Source Code | Required, ZIP, max 10 MB | `oncebitten-source.zip` at repo root (to be packed from the final tree; no keys, no `__pycache__`) |
 | Demo Link | Optional | `<demo-link-placeholder>` |
 | Instructions to Run | Optional | Above, paste-ready |
