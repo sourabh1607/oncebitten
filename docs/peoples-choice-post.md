@@ -4,7 +4,7 @@
 > schedule or share either version until he approves the exact text.**
 >
 > Repo link is filled in. Still to fill after upload/submission:
-> `<video-link>` and `<voting-link>`. Numbers are from the synthetic
+> `https://youtu.be/BWiqJSdBO_U` and `<voting-link>`. Numbers are from the synthetic
 > benchmark in the repo and are labelled as such in both drafts.
 > Post only after the submission is live.
 
@@ -23,7 +23,7 @@ store's agent blocks him on attempt one.
 Synthetic benchmark: 86% fraud caught with shared memory vs 29% with
 none, zero real customers blocked.
 
-Demo: <video-link> · Code: https://github.com/sourabh1607/oncebitten · Vote: <voting-link>
+Demo: https://youtu.be/BWiqJSdBO_U · Code: https://github.com/sourabh1607/oncebitten · Vote: <voting-link>
 
 ---
 
@@ -57,7 +57,7 @@ memory and 29% for none, with zero real customers blocked. It's
 verified live on Meko Cloud, and `python3 benchmark.py` in the repo
 reproduces every number.
 
-Demo (under 5 min): <video-link>
+Demo (under 5 min): https://youtu.be/BWiqJSdBO_U
 Code: https://github.com/sourabh1607/oncebitten
 If it earns it, a People's Choice vote would mean a lot: <voting-link>
 

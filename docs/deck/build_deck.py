@@ -5,6 +5,7 @@
 Writes slide-01.png .. slide-08.png and oncebitten-deck.pdf next to
 this file. Dark theme matches the demo UI. No gradients, no glass.
 """
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -390,10 +391,12 @@ def slide8():
         y = block(d, M + 58, y + 2, item, font(32), TEXT, 1450, leading=1.4)
         y += 22
     d.line([(M, y + 18), (M + 220, y + 18)], fill=AMBER, width=6)
-    d.text((M, y + 52), "Repository:  <repo URL to be added>",
+    d.text((M, y + 52), "Repository:  github.com/sourabh1607/oncebitten",
            font=font(30, mono=True), fill=MUTED)
-    d.text((M, y + 108), "Demo video:  <video URL to be added>",
-           font=font(30, mono=True), fill=MUTED)
+    video_url = os.environ.get("ONCEBITTEN_VIDEO_URL", "").strip()
+    if video_url:
+        d.text((M, y + 108), f"Demo video:  {video_url}",
+               font=font(30, mono=True), fill=MUTED)
     block(d, M, H - 150, "OnceBitten. Fraud lessons, paid for once.",
           font(44, bold=True), AMBER, W - 2 * M)
     return img

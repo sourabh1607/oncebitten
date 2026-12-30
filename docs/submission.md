@@ -5,8 +5,8 @@
 > HackerEarth dashboard also shows “Jan 17, 11:00 PM” with no timezone.
 > Do not gamble on which one the form enforces.
 
-Copy each field below exactly as written. Only two placeholders
-remain: `<video-url>` (after upload) and the optional `<demo-link>`.
+Copy each field below exactly as written. Only one optional
+placeholder remains: `<demo-link>`.
 
 ---
 
@@ -111,11 +111,10 @@ Public since 29 Dec 2026, clean-clone tested: 7 tests pass and
 
 ## Video URL
 
-<video-url> — the one required field still open. Final cut (v2,
-live app clicks + Meko portal, under 5:00) to be uploaded to
-YouTube/Vimeo/Drive per docs/demo-script.md; the 2:53 narrated draft
-is at docs/video/oncebitten-demo-draft.mp4. Paste the public link
-here and verify it plays signed-out before submitting.
+https://youtu.be/BWiqJSdBO_U — uploaded unlisted 30 Dec 2026 on
+@itsourabh16, 2:53, captions burned in. Frames recreate the demo UI
+(labelled on-screen) with decision data from running the app; narration
+is AI voice. Verify it plays signed-out before submitting.
 
 ---
 
@@ -126,7 +125,7 @@ here and verify it plays signed-out before submitting.
 | Title | Required | Above, paste-ready |
 | Description | Required | Above, paste-ready |
 | Theme | Required, dropdown | Theme 03, “Remember the Attacker” (Agentic fraud detection) |
-| Video URL | Required, max 5 min | `<video-url>` — final v2 cut under 5:00, upload then paste; 2:53 draft at `docs/video/oncebitten-demo-draft.mp4` |
+| Video URL | Required, max 5 min | `https://youtu.be/BWiqJSdBO_U` — v2 uploaded unlisted 30 Dec 2026, 2:53 |
 | Presentation | Required, PDF/PPT/PPTX/ODP, max 10 MB | `docs/deck/oncebitten-deck.pdf` (8 slides, 1.3 MB) |
 | Repository URL | Required | `https://github.com/sourabh1607/oncebitten` — public GitHub repo, clean-clone tested |
 | Source Code | Required, ZIP, max 10 MB | `~/workspace/your_files/oncebitten-source.zip` (1.8 MB at last pack; re-pack from the final tree before submitting) |
@@ -145,10 +144,8 @@ re-verify each size on the day, files may have been rebuilt:
       “Agentic fraud detection” if the dropdown uses category labels)
 - [ ] **Description** pasted from above; numbers still read
       86% / 38% / 29%, 0 false blocks, synthetic caveat intact
-- [ ] **Video URL** `<video-url>` replaced with the uploaded final
-      cut; duration under 5:00 (draft was 2:53); link plays in a
-      signed-out/private window; recorded against real Meko
-      datapacks, UI badge reads “Meko Cloud”
+- [ ] **Video URL** `https://youtu.be/BWiqJSdBO_U` (unlisted, 2:53);
+      link plays in a signed-out/private window
 - [ ] **Presentation** upload: `docs/deck/oncebitten-deck.pdf`
       (8 slides, 1.3 MB, limit 10 MB) — opens, no placeholder text
 - [ ] **Repository URL** pasted:
