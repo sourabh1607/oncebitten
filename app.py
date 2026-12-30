@@ -49,6 +49,7 @@ class State:
         self.private: dict[str, list[Memory]] = {m: [] for m in DP}
         self.collective: list[Memory] = []
         self.feed: list[dict] = []
+        self.ledger: list[dict] = []  # structured rows, AMP Postgres shape
         self.trace: list[dict] = []
         self.decision = None
         self.report_hash = None
@@ -91,6 +92,24 @@ class State:
                      "decision + reasoning stored as a trace in the merchant datapack")
         except Exception as exc:
             self.log("system", "meko", f"trace write failed: {exc}")
+        self.ledger.append({
+            "merchant": merchant, "device": txn.fingerprint()["device"],
+            "amount": txn.amount, "action": decision.action,
+            "risk": decision.risk})
+        try:
+            self.meko.call(
+                "track_token_usage", name="LLM Response",
+                input_tokens=decision.tokens_sent,
+                output_tokens=max(1, len(" ".join(decision.reasons)) // 4),
+                total_tokens=decision.tokens_sent
+                + max(1, len(" ".join(decision.reasons)) // 4),
+                model="oncebitten-policy-explainer",
+                datapack_id=DP[merchant], agent_id="policy")
+            self.log("policy", "track_token_usage",
+                     f"{decision.tokens_sent} input tokens recorded "
+                     "against this decision in Meko")
+        except Exception as exc:
+            self.log("system", "meko", f"token tracking failed: {exc}")
 
 
 S = State()
@@ -252,7 +271,7 @@ STEPS = [attack_a, confirm_and_promote, attack_b, legit_customer, benchmark,
 
 def public_state(extra=None):
     return {
-        "stage": S.stage, "feed": S.feed, "trace": S.trace,
+        "stage": S.stage, "feed": S.feed, "ledger": S.ledger, "trace": S.trace,
         "decision": S.decision, "benchmark": S.benchmark,
         "meko": S.meko.name, "meko_calls": getattr(S.meko, "calls", []),
         "collective_lessons": len(S.collective),

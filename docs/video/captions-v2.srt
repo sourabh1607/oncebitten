@@ -1,0 +1,167 @@
+1
+00:00:00,000 --> 00:00:03,909
+This attacker is about to cost two stores money.
+
+2
+00:00:03,909 --> 00:00:16,941
+By the end of this video, only one of them pays, and I will show you the exact moment the second store's agent remembers a man it has never met.
+
+3
+00:00:16,941 --> 00:00:19,113
+Merchant A, a sneaker store.
+
+4
+00:00:19,113 --> 00:00:21,719
+Fourteen micro-amount attempts in one hour.
+
+5
+00:00:21,719 --> 00:00:23,457
+That is card testing.
+
+6
+00:00:23,457 --> 00:00:26,063
+The triage agent searches collective memory.
+
+7
+00:00:26,063 --> 00:00:26,498
+Nothing.
+
+8
+00:00:26,498 --> 00:00:28,669
+Nobody knows this attacker yet.
+
+9
+00:00:28,669 --> 00:00:33,013
+Local signals step him up, but one order slips through.
+
+10
+00:00:33,013 --> 00:00:36,054
+Four thousand nine hundred ninety-nine rupees, gone.
+
+11
+00:00:36,054 --> 00:00:39,095
+This merchant just paid for a lesson.
+
+12
+00:00:39,095 --> 00:00:41,267
+An analyst confirms the fraud.
+
+13
+00:00:41,267 --> 00:00:46,479
+The investigator agent writes the lesson into the store's private datapack first.
+
+14
+00:00:46,479 --> 00:00:53,429
+Then a human previews exactly what will be shared: hashed device, hashed payment token, behaviour sequence.
+
+15
+00:00:53,429 --> 00:00:56,905
+No name, no email, no card, no address.
+
+16
+00:00:56,905 --> 00:00:59,511
+And approves promotion to collective memory.
+
+17
+00:00:59,511 --> 00:01:05,592
+The investigation report is stored as an artifact for whichever agent needs it next.
+
+18
+00:01:05,592 --> 00:01:06,461
+Same attacker.
+
+19
+00:01:06,461 --> 00:01:10,805
+New store, new email, new country, normal amount, two attempts.
+
+20
+00:01:10,805 --> 00:01:12,542
+Locally, he looks clean.
+
+21
+00:01:12,542 --> 00:01:20,796
+But this agent makes one context search across the collective datapack, and finds the lesson another merchant paid for.
+
+22
+00:01:20,796 --> 00:01:26,443
+It pulls the investigator's report whole, and blocks him on his first attempt.
+
+23
+00:01:26,443 --> 00:01:27,746
+Same device hash.
+
+24
+00:01:27,746 --> 00:01:29,049
+Same payment token.
+
+25
+00:01:29,049 --> 00:01:29,918
+Same behaviour.
+
+26
+00:01:29,918 --> 00:01:34,262
+And it says what context is missing, instead of guessing.
+
+27
+00:01:34,262 --> 00:01:36,868
+Shared memory is not a blocklist.
+
+28
+00:01:36,868 --> 00:01:43,818
+A real customer sails through with zero friction, because policy decides, and the model only explains.
+
+29
+00:01:43,818 --> 00:01:55,112
+And when shared memory misfires on a shared family tablet, analyst feedback demotes the lesson, writes a correction every merchant inherits, and the same checkout passes.
+
+30
+00:01:55,112 --> 00:02:03,800
+Every decision is stored as a trace, so anyone can answer, why did the agent do that, in two minutes.
+
+31
+00:02:03,800 --> 00:02:06,841
+We measured it instead of asserting it.
+
+32
+00:02:06,841 --> 00:02:10,750
+Forty attacker campaigns, ground truth known, identity rotation included.
+
+33
+00:02:10,750 --> 00:02:12,922
+No memory catches twenty-nine percent.
+
+34
+00:02:12,922 --> 00:02:19,438
+Private memory, thirty-eight percent, because it only helps if he returns to the same store.
+
+35
+00:02:19,438 --> 00:02:29,429
+Shared collective memory: eighty-six percent, zero real customers blocked, and about ninety-nine percent fewer tokens than stuffing the merchant's history into the prompt.
+
+36
+00:02:29,429 --> 00:02:31,601
+Reproduce it with one command.
+
+37
+00:02:31,601 --> 00:02:34,207
+Three datapacks: two private, one collective.
+
+38
+00:02:34,207 --> 00:02:38,551
+Conversations, memory, promotion, knowledge, artifacts, decision traces, token tracking, self-learning.
+
+39
+00:02:38,551 --> 00:02:44,632
+All of Meko, verified live, not just a vector store with a new name.
+
+40
+00:02:44,632 --> 00:02:47,673
+Small merchants cannot afford enterprise fraud teams.
+
+41
+00:02:47,673 --> 00:02:50,714
+They can afford to share a lesson.
+
+42
+00:02:50,714 --> 00:02:53,320
+OnceBitten: fraud lessons, paid for once.

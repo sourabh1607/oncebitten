@@ -50,6 +50,15 @@ class Memory:
     times_reused: int = 0
     false_positives: int = 0
     demoted: bool = False       # analyst feedback said this lesson misfires
+    confirmations: int = 1      # merchants who independently confirmed it
+    age_days: int = 0           # lessons expire unless corroborated
+
+    @property
+    def expired(self) -> bool:
+        # A single merchant's lesson lives 90 days. Each extra merchant
+        # who confirms the same attacker extends its life: corroboration
+        # is what turns one store's bad day into collective knowledge.
+        return self.age_days > 90 * self.confirmations
 
     def to_text(self) -> str:
         f = self.fingerprint
@@ -114,6 +123,8 @@ def decide(txn: Txn, memories: list[Memory], history_tokens: int = 0) -> Decisio
 
     best, best_why, best_mem = 0.0, [], None
     for mem in memories:
+        if mem.expired:
+            continue
         s, why = similarity(txn, mem)
         if s > best:
             best, best_why, best_mem = s, why, mem
@@ -126,6 +137,9 @@ def decide(txn: Txn, memories: list[Memory], history_tokens: int = 0) -> Decisio
             reasons.append("this lesson was demoted after analyst feedback "
                            f"({best_mem.false_positives} false positive(s)), "
                            "so it weighs less")
+        if best_mem.confirmations > 1:
+            reasons.append(f"corroborated independently by "
+                           f"{best_mem.confirmations} merchants")
         reasons.append(
             f"lesson first paid for at {best_mem.source_merchant}, "
             f"reused {best_mem.times_reused} time(s) since")

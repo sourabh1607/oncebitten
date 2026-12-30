@@ -70,3 +70,14 @@ def test_analyst_feedback_demotes_lesson_and_changes_decision():
     assert after.action == "allow"
     assert after.risk < before.risk
     assert any("demoted" in r for r in after.reasons)
+
+
+def test_lesson_expires_unless_corroborated():
+    mem = lesson()
+    mem.age_days = 120
+    assert mem.expired
+    d = decide(attacker(), [mem])
+    assert d.action != "block"          # expired lesson cannot block
+    mem.confirmations = 2               # second merchant confirmed him
+    assert not mem.expired
+    assert decide(attacker(), [mem]).action == "block"

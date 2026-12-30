@@ -12,36 +12,39 @@ those numbers. Nothing else gets built.
 - [x] Meko MCP client (stdlib) + labelled local stand-in; quota-aware (one context_search per decision)
 - [x] README, fraud policy knowledge doc, demo script, tests
 
-## Next, in order
-1. **Real Meko proof.** DONE 27 Dec: HackerEarth registration verified
-   (solo, "Sourabh's Team"), Meko free account created, 3 datapacks live
-   (IDs in datapacks.json), fraud-policy.md indexed in collective-memory.
-   API key connected via secure form and every core MCP call verified
-   live the same night, including a collective-memory recall and an
-   artifact round-trip. Client fixed for conversation_id requirements.
-   Submission form also requires a presentation (PDF/PPT, max 10 MB) and
-   a source-code ZIP (max 10 MB), plus title, description, theme, video
-   URL and repository URL. Dashboard shows deadline Jan 17, 11:00 PM
-   (no timezone) vs landing page 11:59 PM PT — submit by 16 Jan IST.
-2. **Cross-client moment.** Query the same collective datapack from a
-   second MCP client (Cursor/Claude) on camera: “what do we know about
-   this device hash?” — proves the memory belongs to no single agent.
-   Judges built Meko for exactly this.
-3. **AMP Postgres in the datapack.** Schema shipped (db/schema.sql). No AMP tools exposed on this account, so creation is a portal step and its password is shown once: needs Sourabh present to save it. Merchant transactions table inside
-   the datapack; policy agent blends structured velocity queries with
-   memory search. Directly named in the 30% criterion.
-4. **Analyst feedback loop.** DONE 27 Dec: demo step 6, demotion changes replayed decision step_up to allow, correction memory written live to collective-memory, test added. “This block was wrong” demotes the lesson
-   and writes a correction memory; replay the checkout and show the
-   decision change. That is the learning story, demonstrated not claimed.
-5. **Self-learning replay.** selflearning_status verified live 27 Dec; verify-replay still to film. Run a weak search, add the missing context,
-   `selflearning_verify` shows before/after match quality.
-6. **Real token numbers.** track_token_usage verified live 27 Dec; wire per-decision recording into the app next. One LLM explanation call per decision with
-   `track_token_usage`, replacing the 4-chars/token estimate.
-7. **Public demo + repo polish.** Deck PDF (8 slides, 1.3 MB), submission pack, licence, MCP configs and a 2:53 narrated video draft done 27 Dec. Still needs: Sourabh approval to push public repo, final video with live app clicks (draft is slides + AI narration), deploy. Deploy the UI (free tier), clean-clone
-   test, screenshots/GIF in README, Apache-2.0 licence.
-8. **Video + submission.** Record per `demo-script.md`, submit by
-   16 Jan IST to leave a full day of slack. Then a build-in-public post
-   for People's Choice (exact text approved by Sourabh first).
+## Done since
+- [x] Real Meko proof (27 Dec): registration verified solo, free
+      account, 3 datapacks, policy indexed, API key via secure form,
+      every core MCP call verified live
+- [x] Analyst feedback loop (27 Dec): demotion changes the replayed
+      decision, correction memory written live, test added
+- [x] track_token_usage + selflearning_status verified live (27 Dec)
+- [x] Cross-client configs shipped: .cursor/mcp.json, .vscode/mcp.json
+- [x] Deck PDF: docs/deck/oncebitten-deck.pdf, 8 slides, 1.3 MB
+- [x] Submission pack paste-ready: docs/submission.md
+- [x] People's Choice drafts: docs/peoples-choice-post.md (DRAFT)
+- [x] Public repo live 29 Dec 2026:
+      https://github.com/sourabh1607/oncebitten — clean-clone tested,
+      7 tests pass, benchmark reproduces 29% / 38% / 86%
+- [x] Video draft v1: 2:53 narrated, docs/video/oncebitten-demo-draft.mp4
+      (v2 with live app clicks being built)
+
+## Truly remaining
+1. **AMP Postgres in the datapack** — checked 30 Dec 2026: not exposed in the free-tier portal (no AMP/Database section) or via MCP, so not a blocker. Schema + structured ledger shipped; enable if Meko exposes it before submission. (Original note: portal step, password shown
+   once, so it happens with Sourabh present to save it. Schema is
+   ready at db/schema.sql; no AMP tools on the account via MCP.
+2. **Final video** — finish v2 (live app clicks + Meko portal, under
+   5:00), upload, fill `<video-url>` in docs/submission.md, verify
+   the link plays signed-out.
+3. **Re-pack source ZIP** from the final tree and re-verify sizes
+   against docs/submission.md checklist.
+4. **People's Choice post** — Sourabh approves exact text first;
+   post only after the submission is live.
+5. **Submit by 16 Jan 2027 IST** (deadline 17 Jan 2027 11:59 PM PT;
+   dashboard shows Jan 17 11:00 PM with no timezone, hence the early
+   target) — only after Sourabh sees the filled form and explicitly
+   says submit. Form requires: title, description, theme, video URL,
+   presentation PDF, repository URL, source ZIP.
 
 ## Deliberately not building
 - A real payments integration, a merchant onboarding flow, or a mobile

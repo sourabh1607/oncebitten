@@ -73,8 +73,9 @@ Meko Free tier allows 1,000 context searches for the life of the account.
 | Knowledge base | `fraud-policy.md` is shared knowledge: change the policy once, every merchant's agent follows it next checkout |
 | Conversations + decision traces | Every decision is stored with reasoning and plan, so it can be replayed and audited |
 | Artifacts | The investigator's report and the benchmark results are stored whole and retrieved by a different agent later |
-| Learning | Each reuse is counted; analyst feedback demotes a misfiring lesson, writes a correction memory to collective memory, and the replayed decision changes (demo step 6, verified live) |
-| Postgres in the context | Roadmap: merchant transactions in an AMP Postgres database inside the datapack, queried alongside memory |
+| Structured ledger | Every checkout is also written as a structured row (merchant, hashed device, amount, action, risk) in the shape of `db/schema.sql`, ready for an AMP Postgres database inside the datapack; velocity queries run there, memory and policy stay in Meko |
+| Learning | Each reuse is counted; analyst feedback demotes a misfiring lesson, writes a correction memory to collective memory, and the replayed decision changes (demo step 6, verified live). Lessons expire after 90 days unless another merchant corroborates the same attacker, which extends their life |
+| Postgres in the context | Schema and structured ledger are ready (`db/schema.sql`); AMP database creation is not exposed in this free-tier Meko account (checked in the portal 30 Dec 2026: no AMP/Database section in datapack or settings), so the ledger runs in-app in the same shape until AMP is enabled |
 
 ## Measured, not asserted
 
@@ -91,7 +92,7 @@ device; about a third also return to A.
 
 Honest limits: data is synthetic; token counts are estimated at
 4 chars/token plus a fixed 650-token system/policy prompt on both sides,
-until real model usage is recorded with `track_token_usage`. Shared
+until a real model call replaces the explainer. Every demo decision now records its token count with `track_token_usage` in Meko, so usage is tracked per decision, not estimated after the fact. Shared
 memory still misses attackers who rotate device *and* card — the trace
 says so instead of guessing, and the checkout steps up rather than
 hard-blocking on weak signals.
